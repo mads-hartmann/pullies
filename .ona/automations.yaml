@@ -1,0 +1,38 @@
+tasks:
+  setupToolchain:
+    name: Set up OCaml toolchain
+    description: >-
+      Initialise opam, create the project switch, and install the OCaml/Reason
+      dependencies (core, async, cohttp, lwt, ssl, yojson, reason, dune).
+    command: |
+      set -e
+
+      # Initialise opam once. Sandboxing is disabled because bubblewrap is
+      # unreliable inside containers.
+      if [ ! -d "$HOME/.opam" ]; then
+        opam init --bare --disable-sandboxing -y
+      fi
+      eval "$(opam env --root="$HOME/.opam" --set-root)"
+
+      # The toolchain pinned in the README (OCaml 4.04.1 / Reason 1.13.7, 2017)
+      # is no longer published in the opam repository, so use a modern, fully
+      # available compiler that builds the same dependency set.
+      if ! opam switch list --short | grep -qx pullies; then
+        opam switch create pullies ocaml-base-compiler.4.14.2 -y
+      fi
+      eval "$(opam env --switch=pullies --set-switch)"
+
+      # Build tooling plus the libraries declared in src/jbuild and pullies.opam.
+      opam install -y --confirm-level=unsafe-yes \
+        dune \
+        reason \
+        core \
+        async \
+        yojson \
+        lwt \
+        ssl \
+        cohttp \
+        cohttp-lwt \
+        cohttp-lwt-unix
+    triggeredBy:
+      - postDevcontainerStart

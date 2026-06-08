@@ -1,0 +1,18 @@
+// Dev Container configuration for the pullies OCaml/Reason CLI.
+// See https://aka.ms/devcontainer.json for more information.
+{
+	"name": "pullies",
+	// Build from the local Dockerfile, which installs opam and the system
+	// libraries the OCaml dependencies need (libssl, libgmp, bubblewrap, ...).
+	"build": {
+		"context": ".",
+		"dockerfile": "Dockerfile"
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ocamllabs.ocaml-platform"
+			]
+		}
+	}
+}
