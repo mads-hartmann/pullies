@@ -1,0 +1,14 @@
+// The Dev Container format allows you to configure your environment. At the heart of it
+// is a Docker image or Dockerfile which controls the tools available in your environment.
+//
+// See https://aka.ms/devcontainer.json for more information.
+{
+	"name": "pullies",
+	// OCaml/Reason is not available as a managed base image or feature, so the
+	// toolchain (opam + system libs) is installed via the Dockerfile. opam then
+	// provides the OCaml compiler and the project's library dependencies.
+	"build": {
+		"context": ".",
+		"dockerfile": "Dockerfile"
+	}
+}
